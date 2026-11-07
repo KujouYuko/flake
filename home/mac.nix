@@ -26,6 +26,9 @@ in
     username = user.name;
     homeDirectory = user.home;
     stateVersion = "26.05";
+
+    # Prepend user-local executables so tools installed outside Nix are found.
+    sessionPath = [ "$HOME/.local/bin" ];
   };
 
   # Exclude regenerable user data from Time Machine backups.
